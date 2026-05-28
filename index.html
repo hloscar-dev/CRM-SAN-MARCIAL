@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM San Marcial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">SM</div>
+                <div>
+                    <h2>San Marcial</h2>
+                    <p>CRM Abarrotes</p>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="#" class="menu-link active" onclick="mostrarSeccion('menu')">
+                    <span>🏠</span>
+                    <p>Menú</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('clientes')">
+                    <span>👥</span>
+                    <p>Clientes</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('ventas')">
+                    <span>🛒</span>
+                    <p>Compras</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('productos')">
+                    <span>📦</span>
+                    <p>Productos</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('categorias')">
+                    <span>🏷️</span>
+                    <p>Categorías</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('puntos')">
+                    <span>⭐</span>
+                    <p>Puntos</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('canjes')">
+                    <span>🎁</span>
+                    <p>Canjes</p>
+                </a>
+
+
+                <a href="#" class="menu-link">
+                    <span>👤</span>
+                    <p>Usuarios</p>
+                </a>
+
+                <a href="#" class="menu-link" onclick="mostrarSeccion('reportes')">
+                    <span>📊</span>
+                    <p>Reportes</p>
+                </a>
+
+            </nav>
+
+            
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-menu" id="btnMenu">☰</button>
+
+                    <div>
+                        <h1>Menú principal</h1>
+                        <p>Gestiona clientes, ventas, productos y puntos de lealtad.</p>
+                    </div>
+                </div>
+
+                <div class="user-box">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <h4>Administrador</h4>
+                        <p>Usuario activo</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TARJETAS RESUMEN -->
+            <section id="seccion-menu" class="seccion activa seccion-menu-fondo">
+            <section class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-icon blue">👥</div>
+                    <div>
+                        <p>Clientes registrados</p>
+                        <h3 id="dash_clientes_registrados">0</h3>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon green">💰</div>
+                    <div>
+                        <p>Ventas del día</p>
+                        <h3 id="dash_ventas_dia">$0.00</h3>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon yellow">⭐</div>
+                    <div>
+                        <p>Puntos generados</p>
+                        <h3 id="dash_puntos_generados">0</h3>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon purple">🎁</div>
+                    <div>
+                        <p>Canjes realizados</p>
+                        <h3 id="dash_canjes_realizados">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN PRINCIPAL -->
+            <section class="content-grid">
+
+                <!-- ACCESOS RÁPIDOS -->
+                <div class="panel quick-panel">
+                    <div class="panel-title">
+                        <h2>Accesos rápidos para ventas</h2>
+                        <p>Opciones principales para trabajar más rápido.</p>
+                    </div>
+
+                    <div class="quick-grid">
+                        <button class="quick-card primary" onclick="mostrarSeccion('ventas')">
+                            <div class="quick-icon">🛒</div>
+                            <div>
+                                <h3>Nueva venta</h3>
+                                <p>Registrar compra y acumular puntos.</p>
+                            </div>
+                        </button>
+
+                        <button class="quick-card" onclick="mostrarSeccion('clientes')">
+                            <div class="quick-icon">👥</div>
+                            <div>
+                                <h3>Clientes</h3>
+                                <p>Registrar o consultar clientes.</p>
+                            </div>
+                        </button>
+
+                        <button class="quick-card" onclick="mostrarSeccion('productos')">
+                            <div class="quick-icon">📦</div>
+                            <div>
+                                <h3>Productos</h3>
+                                <p>Administrar productos y stock.</p>
+                            </div>
+                        </button>
+
+                        <button class="quick-card" onclick="mostrarSeccion('ventas')">
+                            <div class="quick-icon">🎁</div>
+                            <div>
+                                <h3>Canjear puntos</h3>
+                                <p>Aplicar puntos del cliente.</p>
+                            </div>
+                        </button>
+                        <button class="quick-card" onclick="mostrarSeccion('reportes')">
+                            <div class="quick-icon">📊</div>
+                            <div>
+                                <h3>Reportes</h3>
+                                <p>Revisar actividad del CRM.</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+<!-- CLIENTES FRECUENTES -->
+<div class="panel clientes-frecuentes-panel">
+    <div class="panel-header">
+        <div>
+            <h2>Clientes frecuentes</h2>
+            <p>Clientes con más compras registradas.</p>
+        </div>
+        <button class="btn-light" onclick="mostrarSeccion('clientes')">Ver todos</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Teléfono</th>
+                    <th>Puntos</th>
+                    <th>Compras</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaClientesFrecuentes">
+                <tr>
+                    <td colspan="4">Cargando clientes frecuentes...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+            </section>
+            <div class="logo-dashboard-abajo">
+                <img src="assets/img/sanmarcial.png" alt="Logo San Marcial">
+            </div>
+            </section>
+            <section id="seccion-clientes" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Gestión de clientes</h2>
+                <p>Registra, consulta y administra los clientes del CRM.</p>
+            </div>
+        </div>
+
+        <form id="formCliente" class="form-grid">
+            <input type="hidden" id="id_cliente">
+
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="nombre" placeholder="Ej. María" maxlength="80" required>
+            </div>
+
+            <div class="form-group">
+                <label>Apellidos</label>
+                <input type="text" id="apellido" placeholder="Ej. López" maxlength="80" required>
+            </div>
+
+            <div class="form-group">
+                <label>Número de teléfono</label>
+                <input
+                type="text" 
+                id="num_telefono" 
+                placeholder="Ej. 9711234567" 
+                maxlength="10" 
+                required
+>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Guardar cliente</button>
+                <button type="button" class="btn-secondary" onclick="limpiarFormularioCliente()">Limpiar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Lista de clientes</h2>
+                <p>Clientes registrados en el sistema.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="buscarCliente" placeholder="Buscar por nombre o teléfono">
+                <button onclick="listarClientes()">Actualizar</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Puntos</th>
+                        <th>Fecha registro</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes">
+                    <tr>
+                        <td colspan="6">Cargando clientes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<section id="seccion-productos" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Gestión de productos</h2>
+                <p>Registra, consulta y administra los productos de la tienda.</p>
+            </div>
+        </div>
+
+        <form id="formProducto" class="form-grid">
+            <input type="hidden" id="id_producto">
+
+            <div class="form-group">
+                <label>Nombre del producto</label>
+                <input 
+                    type="text" 
+                    id="nom_producto" 
+                    placeholder="Ej. Leche Lala" 
+                    maxlength="120" 
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Categoría</label>
+                <select id="id_categoria" required>
+                    <option value="">Seleccione una categoría</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Precio</label>
+                <input 
+                    type="number" 
+                    id="precio" 
+                    placeholder="Ej. 25.50" 
+                    min="0" 
+                    step="0.01" 
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Stock</label>
+                <input 
+                    type="number" 
+                    id="stock" 
+                    placeholder="Ej. 10" 
+                    min="0" 
+                    step="1" 
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Marca</label>
+                <input 
+                    type="text" 
+                    id="marca" 
+                    placeholder="Ej. Lala" 
+                    maxlength="120" 
+                    required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Guardar producto</button>
+                <button type="button" class="btn-secondary" onclick="limpiarFormularioProducto()">Limpiar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Lista de productos</h2>
+                <p>Productos registrados en el sistema.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="buscarProducto" placeholder="Buscar por nombre o categoría">
+                <button onclick="listarProductos()">Actualizar</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Marca</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaProductos">
+                    <tr>
+                        <td colspan="7">Cargando productos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<section id="seccion-categorias" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Gestión de categorías</h2>
+                <p>Registra y administra las categorías de productos.</p>
+            </div>
+        </div>
+
+        <form id="formCategoria" class="form-grid">
+            <input type="hidden" id="id_categoria_cat">
+
+            <div class="form-group">
+                <label>Nombre de la categoría</label>
+                <input 
+                    type="text" 
+                    id="nom_categoria" 
+                    placeholder="Ej. Bebidas" 
+                    maxlength="100" 
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción</label>
+                <input 
+                    type="text" 
+                    id="descripcion_categoria" 
+                    placeholder="Ej. Refrescos, jugos y aguas" 
+                    maxlength="255" 
+                    required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Guardar categoría</button>
+                <button type="button" class="btn-secondary" onclick="limpiarFormularioCategoria()">Limpiar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Lista de categorías</h2>
+                <p>Categorías registradas en el sistema.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="buscarCategoria" placeholder="Buscar categoría">
+                <button onclick="listarCategorias()">Actualizar</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCategorias">
+                    <tr>
+                        <td colspan="3">Cargando categorías...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<section id="seccion-ventas" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Nueva venta</h2>
+                <p>Busca un cliente, agrega productos y registra la compra.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <input type="hidden" id="id_cliente_venta">
+
+            <div class="form-group">
+                <label>Teléfono del cliente</label>
+                <input 
+                    type="text" 
+                    id="telefono_venta" 
+                    placeholder="Ej. 9711234567" 
+                    maxlength="10">
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="buscarClienteVenta()">Buscar cliente</button>
+            </div>
+
+            <div class="form-group">
+                <label>Cliente encontrado</label>
+                <input 
+                    type="text" 
+                    id="nombre_cliente_venta" 
+                    placeholder="Sin cliente seleccionado" 
+                    readonly>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Agregar productos</h2>
+                <p>Escribe el ID o nombre del producto y selecciona el resultado.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Buscar producto</label>
+                <input 
+                    type="text" 
+                    id="buscar_producto_venta" 
+                    placeholder="Escribe el ID o nombre del producto">
+
+                <input type="hidden" id="producto_venta">
+            </div>
+
+            <div class="form-group">
+                <label>Cantidad</label>
+                <input 
+                    type="number" 
+                    id="cantidad_venta" 
+                    min="1" 
+                    step="1" 
+                    placeholder="Ej. 1">
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="agregarProductoVenta()">Agregar producto</button>
+            </div>
+
+            <div class="resultados-productos" id="resultados_productos_venta"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Detalle de venta</h2>
+                <p>Productos agregados a la compra.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaDetalleVenta">
+                    <tr>
+                        <td colspan="5">No hay productos agregados</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    <div class="venta-resumen">
+        <h3>Subtotal: $<span id="subtotal_venta">0.00</span></h3>
+        <h3>IVA: $<span id="iva_venta">0.00</span></h3>
+        <h3>Total antes de descuento: $<span id="total_venta">0.00</span></h3>
+        
+        <hr>
+        <p>Puntos disponibles del cliente: <strong id="puntos_disponibles_venta">0</strong></p>
+        <p>Regla de canje: <strong>50 puntos = $5 de descuento</strong></p>
+        <p>Límite de descuento: <strong>máximo 50% del total</strong></p>
+        
+        <div class="sugerencia-puntos">
+            <p>Descuento disponible por puntos: $<strong id="descuento_sugerido_venta">0.00</strong></p>
+            <p>Total si aplica puntos: $<strong id="total_con_puntos_sugerido">0.00</strong></p>
+            <p>Puntos que se usarían: <strong id="puntos_sugeridos_venta">0</strong></p>
+        </div>
+        <p>Puntos aplicados: <strong id="puntos_canjeados_venta">0</strong></p>
+        <p>Descuento aplicado: $<strong id="descuento_puntos_venta">0.00</strong></p>
+        
+        <div class="acciones-puntos">
+        <button type="button" class="btn-puntos" onclick="aplicarPuntosVenta()">
+            Aplicar puntos
+        </button>
+
+        <button type="button" class="btn-puntos btn-puntos-light" onclick="quitarPuntosVenta()">
+            Quitar puntos
+        </button>
+    </div>
+
+    <hr>
+
+    <h2>Total final: $<span id="total_final_venta">0.00</span></h2>
+    <p>Puntos a ganar por esta compra: <strong id="puntos_ganados_venta">0</strong></p>
+</div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Método de pago</label>
+                <select id="metodo_pago">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                    <option value="Transferencia">Transferencia</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="registrarVenta()">Registrar compra</button>
+                <button type="button" class="btn-secondary" onclick="limpiarVenta()">Cancelar venta</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section id="seccion-puntos" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Historial de puntos</h2>
+                <p>Busca un cliente por teléfono para consultar sus puntos ganados y canjeados.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Teléfono del cliente</label>
+                <input 
+                    type="text" 
+                    id="telefono_puntos" 
+                    placeholder="Ej. 9711234567" 
+                    maxlength="10">
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="buscarHistorialPuntos()">
+                    Buscar historial
+                </button>
+
+                <button type="button" class="btn-secondary" onclick="limpiarHistorialPuntos()">
+                    Limpiar
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label>Cliente encontrado</label>
+                <input 
+                    type="text" 
+                    id="cliente_puntos" 
+                    placeholder="Sin cliente seleccionado" 
+                    readonly>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <div class="summary-icon yellow">⭐</div>
+            <div>
+                <p>Puntos actuales</p>
+                <h3 id="puntos_actuales_cliente">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">➕</div>
+            <div>
+                <p>Total puntos ganados</p>
+                <h3 id="total_puntos_ganados">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon purple">🎁</div>
+            <div>
+                <p>Total puntos canjeados</p>
+                <h3 id="total_puntos_canjeados">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon blue">📋</div>
+            <div>
+                <p>Movimientos</p>
+                <h3 id="total_movimientos_puntos">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Movimientos de puntos</h2>
+                <p>Historial de ganancias y canjes del cliente seleccionado.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Puntos</th>
+                        <th>Compra</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaHistorialPuntos">
+                    <tr>
+                        <td colspan="4">Busca un cliente para ver su historial de puntos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<section id="seccion-canjes" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Historial de canjes</h2>
+                <p>Consulta los descuentos aplicados cuando los clientes usaron sus puntos.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Buscar por cliente o teléfono</label>
+                <input 
+                    type="text" 
+                    id="buscarCanje" 
+                    placeholder="Ej. Oscar, Hernández o 9718042731">
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="listarCanjes()">
+                    Buscar
+                </button>
+
+                <button type="button" class="btn-secondary" onclick="limpiarBusquedaCanjes()">
+                    Limpiar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <div class="summary-icon purple">🎁</div>
+            <div>
+                <p>Total canjes</p>
+                <h3 id="total_canjes">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon yellow">⭐</div>
+            <div>
+                <p>Puntos usados</p>
+                <h3 id="total_puntos_usados_canjes">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">💰</div>
+            <div>
+                <p>Descuento total</p>
+                <h3 id="total_descuento_canjes">$0.00</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon blue">📅</div>
+            <div>
+                <p>Canjes de hoy</p>
+                <h3 id="canjes_hoy">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Canjes realizados</h2>
+                <p>Listado de compras donde se aplicaron puntos como descuento.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Teléfono</th>
+                        <th>Compra</th>
+                        <th>Puntos usados</th>
+                        <th>Descuento</th>
+                        <th>Total final</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaCanjes">
+                    <tr>
+                        <td colspan="7">Cargando canjes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<section id="seccion-reportes" class="seccion">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Reportes generales</h2>
+                <p>Consulta un resumen de ventas, clientes, productos y canjes del CRM.</p>
+            </div>
+            <button type="button" class="btn-light" onclick="cargarReportes()">Actualizar</button>
+        </div>
+    </div>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <div class="summary-icon green">💰</div>
+            <div>
+                <p>Ventas del día</p>
+                <h3 id="reporte_ventas_dia">$0.00</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon blue">🧾</div>
+            <div>
+                <p>Total ventas</p>
+                <h3 id="reporte_total_ventas">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon yellow">⭐</div>
+            <div>
+                <p>Puntos generados</p>
+                <h3 id="reporte_puntos_generados">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon purple">🎁</div>
+            <div>
+                <p>Canjes realizados</p>
+                <h3 id="reporte_canjes_realizados">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <section class="content-grid">
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Productos más vendidos</h2>
+                    <p>Productos con mayor cantidad vendida.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad vendida</th>
+                            <th>Total vendido</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaProductosMasVendidos">
+                        <tr>
+                            <td colspan="3">Cargando productos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Clientes con más compras</h2>
+                    <p>Clientes que más han comprado en la tienda.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Compras</th>
+                            <th>Puntos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaClientesMasCompras">
+                        <tr>
+                            <td colspan="4">Cargando clientes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/clientes.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/categorias.js"></script>
+    <script src="js/ventas.js"></script>
+    <script src="js/puntos.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/canjes.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+</html>
